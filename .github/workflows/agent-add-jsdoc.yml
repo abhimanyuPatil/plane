@@ -65,6 +65,7 @@ jobs:
         uses: anthropics/claude-code-action@v1
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          show_full_output: true
 
           # ── FIXED PROMPT ──────────────────────────────────────────────────
           # The agent is given a concrete, scoped task with clear style rules
