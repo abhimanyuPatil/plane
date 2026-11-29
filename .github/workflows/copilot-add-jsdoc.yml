@@ -1,0 +1,48 @@
+name: Copilot Agent – Add JSDoc to attachment.ts
+
+# This workflow creates an issue that assigns Copilot to add JSDoc comments.
+# GitHub Copilot will automatically pick up the assignment and work on it.
+on:
+  workflow_dispatch:
+
+jobs:
+  create-copilot-task:
+    name: Create issue for Copilot
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Create issue assigned to Copilot
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const issue = await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: 'docs(utils): add JSDoc comments to attachment.ts',
+              body: `## Task for @copilot
+
+            Add JSDoc comments to every exported function in \`packages/utils/src/attachment.ts\`.
+
+            ### Style guide
+            Follow the pattern already used in these files:
+            - \`packages/utils/src/datetime.ts\` (most complete example)
+            - \`packages/utils/src/array.ts\`
+            - \`packages/utils/src/color.ts\`
+
+            ### Rules
+            1. Use \`/** … */\` block comments placed directly above each export
+            2. Always include:
+               - \`@description\` — one-sentence explanation of what the function does
+               - \`@param\` — one tag per parameter, with the TypeScript type in braces and a short description
+               - \`@returns\` — the return type in braces and what it represents
+               - \`@example\` — a realistic usage snippet
+            3. Do NOT touch any implementation code — only add comments
+            4. Keep the copyright header at the top of the file untouched
+
+            ### Verification
+            After editing, run \`pnpm turbo run check:types --filter=@plane/utils\` to confirm it compiles.
+            `,
+              assignees: ['copilot']
+            });
+            core.info(`Created issue #${issue.data.number}: ${issue.data.html_url}`);
