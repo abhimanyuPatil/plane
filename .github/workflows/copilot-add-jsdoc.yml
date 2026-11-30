@@ -12,15 +12,16 @@ jobs:
     permissions:
       issues: write
     steps:
-      - name: Create issue assigned to Copilot
+      - name: Create issue for Copilot
         uses: actions/github-script@v7
         with:
           script: |
+            // Create the issue first (without assignee)
             const issue = await github.rest.issues.create({
               owner: context.repo.owner,
               repo: context.repo.repo,
               title: 'docs(utils): add JSDoc comments to attachment.ts',
-              body: `## Task for @copilot
+              body: `## Task for Copilot
 
             Add JSDoc comments to every exported function in \`packages/utils/src/attachment.ts\`.
 
@@ -42,7 +43,8 @@ jobs:
 
             ### Verification
             After editing, run \`pnpm turbo run check:types --filter=@plane/utils\` to confirm it compiles.
-            `,
-              assignees: ['copilot']
+            `
             });
+            
             core.info(`Created issue #${issue.data.number}: ${issue.data.html_url}`);
+            core.info(`\nTo trigger Copilot, go to the issue and assign @copilot manually, or comment "@copilot" on it.`);
